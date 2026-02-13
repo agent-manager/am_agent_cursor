@@ -16,14 +16,28 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: am_agent_cursor
+
+      - name: Checkout agent-manager
+        uses: actions/checkout@v4
+        with:
+          repository: agent-manager/agent-manager
+          path: agent-manager
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Install agent-manager
+        working-directory: agent-manager
+        run: pip install -e .
+
       - name: Install dependencies
+        working-directory: am_agent_cursor
         run: pip install -e ".[dev]"
 
       - name: Run tests
+        working-directory: am_agent_cursor
         run: pytest tests/ -v
